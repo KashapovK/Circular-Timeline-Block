@@ -59,11 +59,12 @@ const CircularTimelineBlock: React.FC<Props> = ({ sliders }) => {
                 transform: `rotate(${-activeIndexes[0] * (360 / sliders[0].segments.length)}deg)`
               }}
             >
-              {(() => {
-                const size = 530;
-                const center = size / 2;
-                const radius = center - 40;
-                const labelRadius = center - 10;
+              {((): React.ReactNode => {
+                const circleSize = 530;
+                const center = circleSize / 2;
+                const borderWidth = 1.5; // sync with SCSS .timeline-circle border
+                const radius = center - borderWidth / 2; // position exactly on the main ring
+                const labelRadius = radius - 28; // pull label slightly inward
                 const activeIdx = activeIndexes[0];
                 return sliders[0].segments.map((segment, idx, arr) => {
                   const angle = (360 / arr.length) * idx - 90;
@@ -71,14 +72,14 @@ const CircularTimelineBlock: React.FC<Props> = ({ sliders }) => {
                   const left = center + radius * Math.cos(rad);
                   const top = center + radius * Math.sin(rad);
                   const labelLeft = center + labelRadius * Math.cos(rad);
-                  const labelTop = center + labelRadius * Math.sin(rad) - 10;
-                  // Для активного индекса — точка становится кругом с цифрой и подписью
+                  const labelTop = center + labelRadius * Math.sin(rad);
                   if (idx === activeIdx) {
                     return (
                       <React.Fragment key={segment.id}>
                         <div
                           className="timeline-point"
                           style={{ left: left + 'px', top: top + 'px' }}
+                          onClick={() => handleDot(0, idx)}
                         >
                           <span className="timeline-point-number">{segment.number}</span>
                         </div>
@@ -90,15 +91,15 @@ const CircularTimelineBlock: React.FC<Props> = ({ sliders }) => {
                         </span>
                       </React.Fragment>
                     );
-                  } else {
-                    return (
-                      <span
-                        key={segment.id}
-                        className="timeline-dot"
-                        style={{ left: left + 'px', top: top + 'px' }}
-                      />
-                    );
                   }
+                  return (
+                    <span
+                      key={segment.id}
+                      className="timeline-dot"
+                      style={{ left: left + 'px', top: top + 'px' }}
+                      onClick={() => handleDot(0, idx)}
+                    />
+                  );
                 });
               })()}
             </div>
