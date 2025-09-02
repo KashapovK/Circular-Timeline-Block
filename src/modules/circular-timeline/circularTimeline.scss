@@ -1,0 +1,331 @@
+// Ряд карточек событий под кругом
+.timeline-events-row {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 40px;
+  margin: 0 auto 32px auto;
+  max-width: 1100px;
+}
+
+.timeline-event {
+  background: none;
+  box-shadow: none;
+  min-width: 320px;
+  max-width: 340px;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.timeline-block {
+  @media (max-width: 600px) {
+    max-width: 320px;
+    min-height: 568px;
+    padding: 0;
+    background: #F4F5F9;
+    border-radius: 0;
+    box-shadow: none;
+    position: relative;
+    font-family: 'PT Sans', 'Arial', sans-serif;
+  }
+
+.timeline-block {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0;
+  background: #F4F5F9;
+  font-family: 'PT Sans', 'Arial', sans-serif;
+  min-height: 1080px;
+  position: relative;
+}
+.timeline-header {
+  width: 100%;
+  display: flex;
+  justify-content: flex-start;
+  align-items: flex-start;
+  margin-top: 170px;
+  margin-left: 200px;
+}
+.timeline-title {
+  font-family: 'PT Sans', 'Arial', sans-serif;
+  font-weight: 700;
+  font-size: 56px;
+  line-height: 67px;
+  color: #42567A;
+  margin: 0;
+}
+.timeline-years-row {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 40px;
+  margin-bottom: 40px;
+  gap: 40px;
+}
+.timeline-year {
+  font-family: 'PT Sans', 'Arial', sans-serif;
+  font-weight: 700;
+  font-size: 200px;
+  line-height: 160px;
+  letter-spacing: -0.02em;
+}
+// КРУГОВАЯ ШКАЛА И ГОДА
+.timeline-main-row {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 40px;
+  margin-bottom: 40px;
+}
+.timeline-circle-area {
+  position: relative;
+  width: 530px;
+  height: 530px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.timeline-circle {
+  position: absolute;
+  width: 530px;
+  height: 530px;
+  border: 1.5px solid #42567A;
+  border-radius: 50%;
+  left: 0;
+  top: 0;
+  background: transparent;
+}
+.timeline-dot {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background: #42567A;
+  border-radius: 50%;
+  opacity: 0.7;
+  z-index: 2;
+  transform: translate(-50%, -50%);
+}
+.timeline-point {
+  position: absolute;
+  width: 40px;
+  height: 40px;
+  background: #fff;
+  border: 1.5px solid #42567A;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  font-weight: 700;
+  color: #42567A;
+  z-index: 3;
+  box-shadow: 0 2px 8px rgba(66, 86, 122, 0.08);
+}
+.timeline-point-number {
+  font-size: 20px;
+  font-weight: 400;
+}
+.timeline-circle-label {
+  position: absolute;
+  font-size: 18px;
+  font-weight: 700;
+  color: #42567A;
+  left: 92%;
+  top: 10%;
+  transform: translate(-50%, 0);
+  z-index: 4;
+}
+.timeline-years-center {
+  position: absolute;
+  width: 100%;
+  top: 50%;
+  left: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transform: translateY(-50%);
+  z-index: 5;
+}
+.timeline-year {
+  font-family: 'PT Sans', 'Arial', sans-serif;
+  font-weight: 700;
+  font-size: 200px;
+  line-height: 160px;
+  letter-spacing: -0.02em;
+}
+.timeline-year--start {
+  color: #5D5FEF;
+}
+.timeline-year--end {
+  color: #F178B6;
+  margin-left: 40px;
+}
+
+.timeline-circle-label {
+  font-family: 'Bebas Neue', 'Arial', sans-serif;
+  font-size: 25px;
+  color: #3877EE;
+  font-weight: 400;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+.timeline-event-title {
+  font-family: 'PT Sans', 'Arial', sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: #42567A;
+  margin-bottom: 4px;
+}
+.timeline-event-description {
+  font-family: 'PT Sans', 'Arial', sans-serif;
+  font-size: 20px;
+  color: #42567A;
+  font-weight: 400;
+  line-height: 30px;
+}
+.timeline-event-description--secondary {
+  font-size: 16px;
+  color: #42567A;
+  opacity: 0.7;
+  margin-top: 4px;
+}
+.timeline-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 40px;
+}
+.timeline-pagination-label {
+  font-family: 'PT Sans', 'Arial', sans-serif;
+  font-size: 14px;
+  color: #42567A;
+  margin-right: 8px;
+}
+.timeline-pagination-dots {
+  display: flex;
+  gap: 6px;
+}
+.timeline-pagination-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #42567A;
+  opacity: 0.2;
+  transition: opacity 0.2s;
+}
+.timeline-pagination-dot.active {
+  opacity: 1;
+}
+.timeline-pagination-arrow {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid #C7CDD9;
+  background: #fff;
+  color: #42567A;
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+  margin-left: 4px;
+  margin-right: 4px;
+}
+.timeline-pagination-arrow:hover {
+  background: #E3E6EC;
+}
+@media (max-width: 600px) {
+  .timeline-block {
+    max-width: 320px;
+    min-height: 568px;
+    padding: 0;
+    background: #F4F5F9;
+    border-radius: 0;
+    box-shadow: none;
+    position: relative;
+    font-family: 'PT Sans', 'Arial', sans-serif;
+  }
+  .timeline-header {
+    margin-top: 24px;
+    margin-left: 16px;
+    width: 100%;
+    height: auto;
+    justify-content: flex-start;
+    align-items: flex-start;
+  }
+  .timeline-title {
+    font-size: 20px;
+    line-height: 24px;
+    color: #42567A;
+    font-weight: 700;
+    margin: 0;
+  }
+  .timeline-years-row {
+    margin-top: 16px;
+    margin-bottom: 16px;
+    gap: 16px;
+  }
+  .timeline-year {
+    font-size: 40px;
+    line-height: 48px;
+  }
+  .timeline-events-row {
+    flex-direction: row;
+    gap: 0;
+    margin: 0 0 0 0;
+    overflow-x: auto;
+    width: 100%;
+    padding: 0 8px;
+  }
+  .timeline-event {
+    min-width: 166px;
+    max-width: 166px;
+    font-size: 14px;
+    margin-right: 16px;
+    opacity: 0.4;
+  }
+  .timeline-event.active {
+    opacity: 1;
+  }
+  .timeline-event-year {
+    font-size: 16px;
+    margin-bottom: 2px;
+  }
+  .timeline-event-title {
+    font-size: 14px;
+    margin-bottom: 2px;
+  }
+  .timeline-event-description {
+    font-size: 14px;
+    line-height: 20px;
+  }
+  .timeline-event-description--secondary {
+    font-size: 12px;
+    margin-top: 2px;
+  }
+  .timeline-pagination {
+    margin-top: 16px;
+    gap: 6px;
+  }
+  .timeline-pagination-label {
+    font-size: 12px;
+    margin-right: 4px;
+  }
+  .timeline-pagination-dot {
+    width: 6px;
+    height: 6px;
+  }
+  .timeline-pagination-arrow {
+    width: 25px;
+    height: 25px;
+    font-size: 14px;
+    margin-left: 2px;
+    margin-right: 2px;
+    box-shadow: 0 4px 16px rgba(45,91,255,0.12);
+  }
+}
+}
